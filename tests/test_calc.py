@@ -82,3 +82,9 @@ def test_data_files_load():
     assert len(load_electricity()) == 15
     assert load_state_rates().loc["VA", "co2e_lb_per_mwh"] == pytest.approx(539.599)
     assert load_subregion_rates().loc["SRVC", "co2e_lb_per_mwh"] == pytest.approx(596.326)
+
+
+def test_own_electricity_number_is_used():
+    result = estimate("Virginia", method="state", mwh=1000)
+    assert result.mwh == 1000
+    assert result.tonnes == pytest.approx(1000 * 539.599 * 0.00045359237)

@@ -27,12 +27,13 @@ class Result:
     ai_tonnes: float | None = None
 
 
-def estimate(state, method="state", ai_share=None):
+def estimate(state, method="state", ai_share=None, mwh=None):
     """Estimate yearly CO2e (tonnes) of data centers in one state.
 
     method "state": use the state emission rate.
     method "subregion": use the eGRID subregion rate.
     ai_share: optional, e.g. 0.15 for 15% of emissions from AI.
+    mwh: optional, your own electricity number. If not given, the EPRI 2023 value is used.
     """
     if method not in ("state", "subregion"):
         raise ValueError(f"Unknown method '{method}'. Use 'state' or 'subregion'.")
@@ -40,7 +41,8 @@ def estimate(state, method="state", ai_share=None):
     electricity = load_electricity()
     if state not in electricity.index or state not in STATE_CODE:
         raise ValueError(f"Unknown state '{state}'. Available: {', '.join(electricity.index)}")
-    mwh = float(electricity.loc[state, "mwh_2023"])
+    if mwh is None:
+        mwh = float(electricity.loc[state, "mwh_2023"])
 
     if method == "state":
         rate = float(load_state_rates().loc[STATE_CODE[state], "co2e_lb_per_mwh"])

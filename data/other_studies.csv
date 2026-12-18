@@ -1,0 +1,7 @@
+"study","state","period","scope","electricity_twh","emissions_mt","gas","method","where"
+"Guidi et al. (2024)","Virginia","Sep 2023 - Aug 2024","301 data centers, crypto excluded","52.21","30.08","CO2e","Capacity x 8,760 h x 0.75 uptime; rate of the power plants in the balancing authority (eGRID plant data)","arXiv 2411.09786, text and Table 1"
+"Guidi et al. (2024)","Texas","Sep 2023 - Aug 2024","221 data centers, crypto excluded","18.86","9.63","CO2e","Capacity x 8,760 h x 0.75 uptime; rate of the power plants in the balancing authority (eGRID plant data)","arXiv 2411.09786, text and Table 1"
+"Guidi et al. (2024)","California","Sep 2023 - Aug 2024","248 data centers, crypto excluded","11.54","4.37","CO2e","Capacity x 8,760 h x 0.75 uptime; rate of the power plants in the balancing authority (eGRID plant data)","arXiv 2411.09786, text"
+"Maji et al. (2025)","Virginia","2023","All data centers (EPRI)","33.851","13.48","CO2e, life cycle","EPRI 2023 electricity x Electricity Maps life-cycle carbon intensity of the grid operator","Data file emissions.xlsx, sheet T10, model M1"
+"Maji et al. (2025)","Texas","2023","All data centers (EPRI)","21.813","8.44","CO2e, life cycle","EPRI 2023 electricity x Electricity Maps life-cycle carbon intensity of the grid operator","Data file emissions.xlsx, sheet T10, model M1"
+"Maji et al. (2025)","California","2023","All data centers (EPRI)","9.332","2.44","CO2e, life cycle","EPRI 2023 electricity x Electricity Maps life-cycle carbon intensity of the grid operator","Data file emissions.xlsx, sheet T10, model M1"

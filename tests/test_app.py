@@ -30,4 +30,16 @@ def test_app_state_without_subregion_shows_info():
     at = AppTest.from_file(APP, default_timeout=30).run()
     at.selectbox[0].select("Oregon").run()
     assert not at.exception
-    assert len(at.info) == 1
+    texts = [i.value for i in at.info]
+    assert any("subregion rate is only set" in t for t in texts)
+    assert any("No numbers from other studies for Oregon" in t for t in texts)
+
+
+def test_app_shows_comparison_for_virginia():
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert not at.exception
+    assert any(s.value == "Compare with other studies" for s in at.subheader)
+    # two tables: result table and comparison table
+    assert len(at.dataframe) == 2
+    studies = list(at.dataframe[1].value["Study"])
+    assert studies == ["Guidi et al. (2024)", "Maji et al. (2025)"]

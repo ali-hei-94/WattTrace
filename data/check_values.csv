@@ -1,0 +1,6 @@
+"key","value","unit","source"
+"us_dc_mwh_2023","176000000","MWh","LBNL (2024), executive summary: 176 TWh"
+"us_co2e_lb_per_mwh_2023","770.884","lb/MWh","EPA eGRID2023 rev2, sheet US23, column USC2ERTA"
+"lbnl_us_dc_tonnes_2023","74000000","t CO2e","LBNL (2024), Chapter 5"
+"lbnl_us_dc_kg_per_kwh","0.34","kg CO2e/kWh","LBNL (2024), Chapter 5"
+"va_capacity_mw","5050","MW","JLARC (2024), Report 598"

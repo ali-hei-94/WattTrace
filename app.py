@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from ghgtool.calc import percent_change
+from ghgtool.checks import capacity_check, compare_with_studies, national_check
 from ghgtool.data import load_electricity
 from ghgtool.estimate import STATE_SUBREGION, estimate
 
@@ -80,6 +81,45 @@ if len(rows) == 2:
     st.bar_chart(table.set_index("Method")[["Total (Mt CO2e)"]], x_label="", y_label="Mt CO2e", color="#555555", horizontal=True)
 else:
     st.info("The subregion rate is only set for Virginia, Texas and California for now.")
+
+# ---- Compare with other studies ----
+st.subheader("Compare with other studies")
+compare = compare_with_studies(state, first["Electricity (MWh)"], first["Total (Mt CO2e)"] * MT)
+if compare.empty:
+    st.info(f"No numbers from other studies for {state} yet.")
+else:
+    short = compare.rename(columns={
+        "Their emissions (Mt)": "Theirs (Mt)",
+        "My emissions (Mt)": "Mine (Mt)",
+        "Mine / theirs": "Ratio",
+        "Electricity: mine / theirs": "Electricity ratio",
+        "Rate: mine / theirs": "Rate ratio",
+        "Main reason": "Reason",
+    })
+    short["Reason"] = short["Reason"].map({"Mostly electricity": "Electricity", "Mostly emission rate": "Rate"})
+    st.dataframe(
+        short[["Study", "Period", "Theirs (Mt)", "Mine (Mt)", "Ratio", "Electricity ratio", "Rate ratio", "Reason"]]
+        .style.format({c: "{:.2f}" for c in ["Theirs (Mt)", "Mine (Mt)", "Ratio", "Electricity ratio", "Rate ratio"]}),
+        hide_index=True,
+    )
+    st.caption(
+        "Ratio = mine / theirs = electricity ratio x rate ratio. "
+        "A value below 1 means my number is lower. Guidi et al. use the power plants of the whole "
+        "balancing authority (for Virginia: PJM) and estimate electricity from capacity. "
+        "Maji et al. use life-cycle grid rates. Both studies use higher rates than eGRID state rates."
+    )
+
+with st.expander("Checks of the data"):
+    nat = national_check()
+    cap = capacity_check()
+    st.markdown(
+        f"- **U.S. total:** 176 TWh x eGRID U.S. rate = **{nat['simple_mt']:.1f} Mt**. "
+        f"LBNL (2024) gives {nat['lbnl_mt']:.0f} Mt (ratio {nat['ratio_to_lbnl']:.2f}). "
+        f"With the LBNL average rate (0.34 kg/kWh) it is {nat['lbnl_intensity_mt']:.1f} Mt "
+        f"(ratio {nat['ratio_to_lbnl_intensity']:.2f}).\n"
+        f"- **Virginia capacity:** EPRI electricity is **{cap['share']:.0%}** of full load of the "
+        f"5,050 MW that JLARC (2024) reports. {'OK: below 100%.' if cap['ok'] else 'Problem: above 100%.'}"
+    )
 
 st.download_button(
     "Download result (CSV)",

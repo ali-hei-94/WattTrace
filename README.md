@@ -23,3 +23,11 @@ pytest -q
 - Electricity: EPRI (2024), Table 2, year 2023.
 - Emission rates: EPA eGRID2023 rev2 (state and subregion).
 - See `data/DATA_SOURCES.md`.
+- Other studies and check values: `data/other_studies.csv` and `data/check_values.csv`.
+
+## Checks
+
+The tool compares its result with other studies (Guidi et al. 2024; Maji et al. 2025).
+It splits the difference into two parts: electricity and emission rate.
+It also checks the U.S. total against LBNL (2024) and the Virginia number against
+the data center capacity from JLARC (2024).

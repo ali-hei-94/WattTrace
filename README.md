@@ -31,3 +31,8 @@ The tool compares its result with other studies (Guidi et al. 2024; Maji et al. 
 It splits the difference into two parts: electricity and emission rate.
 It also checks the U.S. total against LBNL (2024) and the Virginia number against
 the data center capacity from JLARC (2024).
+
+## Documents
+
+- [Requirements (user stories)](docs/requirements.md)
+- [Design (architecture and use cases)](docs/design.md)

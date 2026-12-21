@@ -6,22 +6,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-import pandas as pd
 import streamlit as st
 
 from ghgtool.calc import percent_change
 from ghgtool.checks import capacity_check, compare_with_studies, national_check
 from ghgtool.data import load_electricity
-from ghgtool.estimate import STATE_SUBREGION, estimate
+from ghgtool.estimate import STATE_SUBREGION
+from ghgtool.results import MT, results_table
 
-MT = 1_000_000
 
 st.set_page_config(page_title="Data Center GHG Estimator", layout="centered")
 st.title("Data Center GHG Estimator")
 st.write(
     "Estimate the greenhouse gas emissions (CO2e) from the electricity "
     "that data centers use in a U.S. state. This is a location-based estimate "
-    "(GHG Protocol, Scope 2)."
+    "(GHG Protocol, Scope 2). All numbers are estimates, not measurements."
 )
 
 electricity = load_electricity()
@@ -40,22 +39,12 @@ with st.sidebar:
         st.caption(f"Electricity: {default_mwh:,.0f} MWh in 2023 (EPRI, 2024)")
 
     ai_percent = st.slider("Share of emissions from AI (%)", 0, 30, 15)
-    st.caption("EPRI (2024) says 10-20%. EPRI (2026) says 15-25%.")
+    st.caption("This share is an assumption. EPRI (2024) says 10-20%. EPRI (2026) says 15-25%.")
 
 # ---- Calculation ----
-rows = []
-for method, label in [("state", "State rate"), ("subregion", "Subregion rate")]:
-    if method == "subregion" and state not in STATE_SUBREGION:
-        continue
-    r = estimate(state, method=method, ai_share=ai_percent / 100, mwh=mwh)
-    rows.append({
-        "Method": label,
-        "Electricity (MWh)": r.mwh,
-        "Rate (lb CO2e/MWh)": r.rate_lb_per_mwh,
-        "Total (Mt CO2e)": r.tonnes / MT,
-        "AI part (Mt CO2e)": r.ai_tonnes / MT,
-    })
-table = pd.DataFrame(rows)
+table = results_table(state, ai_percent / 100, mwh)
+rows = table.to_dict("records")
+case_cols = [c for c in table.columns if c.startswith("AI ") and c != "AI part (Mt CO2e)"]
 
 # ---- Results ----
 st.subheader(f"Result for {state}")
@@ -65,8 +54,9 @@ col1.metric("Total emissions", f"{first['Total (Mt CO2e)']:.2f} Mt CO2e")
 col2.metric(f"AI part ({ai_percent}%)", f"{first['AI part (Mt CO2e)']:.2f} Mt CO2e")
 st.caption("Mt = million metric tonnes. Numbers above use the state rate.")
 
+main_cols = ["Method", "Electricity (MWh)", "Rate (lb CO2e/MWh)", "Total (Mt CO2e)", "AI part (Mt CO2e)"]
 st.dataframe(
-    table.style.format({
+    table[main_cols].style.format({
         "Electricity (MWh)": "{:,.0f}",
         "Rate (lb CO2e/MWh)": "{:.1f}",
         "Total (Mt CO2e)": "{:.2f}",
@@ -75,12 +65,22 @@ st.dataframe(
     hide_index=True,
 )
 
+st.markdown("**AI part in three cases (Mt CO2e)**")
+cases = table[["Method"] + case_cols].rename(columns={
+    c: c.replace("AI ", "").replace(" (Mt CO2e)", "").capitalize() for c in case_cols
+})
+st.dataframe(cases.style.format({c: "{:.2f}" for c in cases.columns if c != "Method"}), hide_index=True)
+st.caption(
+    "The AI share is an assumption, not a measured number. "
+    "The three cases follow EPRI (2024): AI uses about 10-20% of data center electricity."
+)
+
 if len(rows) == 2:
     change = percent_change(rows[0]["Total (Mt CO2e)"], rows[1]["Total (Mt CO2e)"])
     st.write(f"**Change with the subregion rate: {change:+.1f}%**")
     st.bar_chart(table.set_index("Method")[["Total (Mt CO2e)"]], x_label="", y_label="Mt CO2e", color="#555555", horizontal=True)
 else:
-    st.info("The subregion rate is only set for Virginia, Texas and California for now.")
+    st.info(f"The subregion rate is only set for {', '.join(STATE_SUBREGION)} for now.")
 
 # ---- Compare with other studies ----
 st.subheader("Compare with other studies")

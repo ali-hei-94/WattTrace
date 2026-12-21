@@ -22,3 +22,14 @@ def percent_change(base, new):
     if base == 0:
         raise ValueError("Base value must not be zero.")
     return (new - base) / base * 100
+
+
+# Three AI cases. This is an ASSUMPTION based on EPRI (2024): AI uses about 10-20%
+# of data center electricity today. EPRI (2026) says 15-25%.
+AI_CASES = {"Low": 0.10, "Medium": 0.15, "High": 0.20}
+
+
+def ai_cases(total, cases=None):
+    """AI part of the total for each case. Returns a dict, e.g. {"Low": ..., "Medium": ..., "High": ...}."""
+    cases = cases or AI_CASES
+    return {name: ai_part(total, share) for name, share in cases.items()}

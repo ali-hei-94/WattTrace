@@ -2,19 +2,15 @@
 from dataclasses import dataclass
 
 from .calc import ai_part, emissions_tonnes
-from .data import load_electricity, load_state_rates, load_subregion_rates
+from .data import load_electricity, load_state_info, load_state_rates, load_subregion_rates
 
-# State name -> two-letter code (the 15 states in the EPRI table)
-STATE_CODE = {
-    "Virginia": "VA", "Texas": "TX", "California": "CA", "Illinois": "IL",
-    "Oregon": "OR", "Arizona": "AZ", "Iowa": "IA", "Georgia": "GA",
-    "Washington": "WA", "Pennsylvania": "PA", "New York": "NY",
-    "New Jersey": "NJ", "Nebraska": "NE", "North Dakota": "ND", "Nevada": "NV",
-}
-
-# State -> eGRID subregion. Only the three test states for now.
-# (Other states can lie in several subregions; this needs a decision before adding them.)
-STATE_SUBREGION = {"Virginia": "SRVC", "Texas": "ERCT", "California": "CAMX"}
+# State name -> two-letter code and eGRID subregion. Both come from data/state_info.csv,
+# so a new state needs only a new data row, not a code change.
+# The subregion is set only for the three test states for now
+# (other states can lie in several subregions; this needs a rule first).
+_INFO = load_state_info()
+STATE_CODE = dict(_INFO["code"])
+STATE_SUBREGION = {s: sub for s, sub in _INFO["subregion"].items() if sub}
 
 
 @dataclass

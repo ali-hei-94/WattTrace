@@ -55,27 +55,29 @@ Status: **Done** = built and tested. **Partly** = built, but something is missin
 | ID | Where in the tool | Test | Status |
 |---|---|---|---|
 | US1 | `app.py` (state list), `estimate.py` | `test_app_shows_virginia_total`, `test_base_case_with_state_rate` | Done |
-| US2 | `app.py` (checkbox and number field), `estimate(mwh=...)` | `test_own_electricity_number_is_used` | Partly: no test of the web page part |
+| US2 | `app.py` (checkbox and number field), `results_table(mwh=...)` | `test_own_electricity_number_is_used`, `test_app_own_electricity_number` | Done |
 | US3 | `app.py` (slider 0-30%) | `test_app_texas_and_slider`, `test_ai_share_in_estimate` | Done |
-| US4 | - | - | To do: the page shows one AI share at a time |
+| US4 | `calc.ai_cases`, `results.py`, `app.py` (table "AI part in three cases") | `test_ai_cases_match_excel`, `test_app_shows_three_ai_cases_and_says_assumption` | Done |
 | US5 | `estimate(method="subregion")` | `test_subregion_rate`, `test_change_between_two_methods` | Partly: only Virginia, Texas and California |
 | US6 | `checks.py`, `app.py` (Compare with other studies) | `test_checks.py`, `test_app_shows_comparison_for_virginia` | Done |
 | US7 | `app.py` (How it works), `data/DATA_SOURCES.md` | - | Partly: sources are named, but not every number has a link on the page |
-| US8 | `app.py` (download button) | - | Partly: no test |
+| US8 | `app.py` (download button), `results_table` | `test_app_has_csv_download`, `test_results_table_csv_has_all_columns` | Done |
 | US9 | `README.md` (How to run) | - | To check in the repeat test (Q3) |
-| US10 | `tests/`, `.github/workflows/tests.yml` | 31 tests on every push | Done |
-| US11 | `data/*.csv` | `test_data_files_load` | Partly: a new EPRI state works, but the state code list and the subregion list are in the code (`estimate.py`), and there is only one year |
+| US10 | `tests/`, `.github/workflows/tests.yml` | 43 tests on every push | Done |
+| US11 | `data/*.csv`, `data/state_info.csv` | `test_data_files_load`, `test_state_info_file_covers_all_epri_states` | Partly: a new state needs only data rows, but there is only one year (2023) |
 | US12 | - | - | To do (Could) |
 | Q1 | `tests/test_calc.py` | base, subregion and change tests | Done |
-| Q2 | - | - | To do: measure coverage |
+| Q2 | `.coveragerc`, `pytest --cov` in GitHub Actions | the run fails below 80% | Done: 99% |
 | Q3, Q4 | - | - | To do: user tests |
 | Q5 | `LICENSE`, `data/` | - | Done |
-| Q6 | `app.py` (intro text, slider caption) | - | Partly: the page says "estimate", but it does not say clearly that the AI share is an assumption |
+| Q6 | `app.py` (intro text, slider caption, AI cases caption) | `test_app_shows_three_ai_cases_and_says_assumption` | Done |
 
 ## Gaps found (next work on the tool)
 
-1. Show the low, medium and high AI case together (US4).
-2. Add tests for the download button and for the own-electricity field on the web page (US2, US8).
-3. Move the state code list into a data file, so that new states need no code change (US11).
-4. Measure test coverage (Q2).
-5. Say on the page that the AI share is an assumption (Q6).
+The first draft found five gaps. Four are closed (AI cases, page tests, state list in a
+data file, assumption text) and test coverage is measured (99%). Still open:
+
+1. Subregion rate for more states: other states can lie in several subregions, so a rule is needed first (US5).
+2. More years than 2023 (US11).
+3. Links to the sources next to every number on the page (US7).
+4. Several states in one table or chart (US12, Could).

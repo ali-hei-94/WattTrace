@@ -15,14 +15,17 @@ Then open http://localhost:8501 in your browser.
 ## How to test
 
 ```
-pytest -q
+pytest -q --cov
 ```
+
+This also shows how much of the code the tests cover (goal: at least 80%).
 
 ## Data
 
 - Electricity: EPRI (2024), Table 2, year 2023.
 - Emission rates: EPA eGRID2023 rev2 (state and subregion).
 - See `data/DATA_SOURCES.md`.
+- State codes and subregions: `data/state_info.csv`.
 - Other studies and check values: `data/other_studies.csv` and `data/check_values.csv`.
 
 ## Checks

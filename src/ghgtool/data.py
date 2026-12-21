@@ -20,6 +20,15 @@ def load_state_rates(path=None):
     return df.set_index("code")[["co2e_lb_per_mwh"]]
 
 
+def load_state_info(path=None):
+    """State name -> two-letter code and eGRID subregion (data/state_info.csv).
+
+    The subregion is empty if no subregion is chosen for the state yet.
+    """
+    df = pd.read_csv(path or DATA_DIR / "state_info.csv", encoding="utf-8-sig", keep_default_na=False)
+    return df.set_index("state")[["code", "subregion"]]
+
+
 def load_subregion_rates(path=None):
     """Subregion emission rates (eGRID2023, sheet SRL23). Index = subregion code."""
     df = pd.read_csv(path or DATA_DIR / "eGRID2023_subregion_SRL23.csv", encoding="utf-8-sig")

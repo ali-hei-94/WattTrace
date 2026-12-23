@@ -1,7 +1,7 @@
 # Requirements
 
 This file answers research question 1: *What do users need from a tool that
-estimates data center emissions by state?*
+estimates data center emissions by state?* The tool is called **WattTrace**.
 
 **Status: first draft.** I wrote these user stories from the proposal and from the
 problems I saw in the literature. I will check them with two or three possible

@@ -15,8 +15,9 @@ from ghgtool.estimate import STATE_SUBREGION
 from ghgtool.results import MT, results_table
 
 
-st.set_page_config(page_title="Data Center GHG Estimator", layout="centered")
-st.title("Data Center GHG Estimator")
+st.set_page_config(page_title="WattTrace", layout="centered")
+st.title("WattTrace")
+st.caption("From data center electricity to greenhouse gas emissions")
 st.write(
     "Estimate the greenhouse gas emissions (CO2e) from the electricity "
     "that data centers use in a U.S. state. This is a location-based estimate "

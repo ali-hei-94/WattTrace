@@ -11,6 +11,11 @@ def test_app_runs_without_error():
     assert not at.exception
 
 
+def test_app_shows_the_name_watttrace():
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert at.title[0].value == "WattTrace"
+
+
 def test_app_shows_virginia_total():
     at = AppTest.from_file(APP, default_timeout=30).run()
     assert at.metric[0].value == "8.29 Mt CO2e"

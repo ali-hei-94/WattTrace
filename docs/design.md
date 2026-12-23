@@ -6,7 +6,7 @@ simple, repeatable and easy to extend?* The requirements are in
 
 ## 1. Architecture: four parts
 
-The tool has four parts. Each part has one job. Data is only in CSV files, not in the code.
+The tool is called **WattTrace**. It has four parts. Each part has one job. Data is only in CSV files, not in the code.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
     S(("Student"))
     A(("Analyst"))
     R(("Researcher"))
-    subgraph Tool["Data Center GHG Estimator"]
+    subgraph Tool["WattTrace"]
         UC1(["Estimate emissions of a state"])
         UC2(["Use own electricity number"])
         UC3(["Change the AI share"])

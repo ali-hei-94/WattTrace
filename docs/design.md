@@ -111,7 +111,7 @@ sequenceDiagram
 ## 5. Folder structure
 
 ```
-datacenter-ghg-tool/
+WattTrace/
   app.py                 4. dashboard
   data/                  CSV files and DATA_SOURCES.md
   docs/                  requirements.md, design.md

@@ -4,7 +4,7 @@
 
 WattTrace is an open-source Python tool to estimate GHG emissions from AI data center electricity use (Virginia, Texas, California).
 
-![tests](https://github.com/ali-hei-94/datacenter-ghg-tool/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/ali-hei-94/WattTrace/actions/workflows/tests.yml/badge.svg)
 
 ## How to run
 

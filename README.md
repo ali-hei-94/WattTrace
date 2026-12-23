@@ -42,3 +42,5 @@ the data center capacity from JLARC (2024).
 
 - [Requirements (user stories)](docs/requirements.md)
 - [Design (architecture and use cases)](docs/design.md)
+- [User test plan (tasks and SUS)](docs/user_test_plan.md)
+- [Google Form scripts (feedback form and user test form)](docs/forms/)

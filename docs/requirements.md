@@ -68,7 +68,8 @@ Status: **Done** = built and tested. **Partly** = built, but something is missin
 | US12 | - | - | To do (Could) |
 | Q1 | `tests/test_calc.py` | base, subregion and change tests | Done |
 | Q2 | `.coveragerc`, `pytest --cov` in GitHub Actions | the run fails below 80% | Done: 99% |
-| Q3, Q4 | - | - | To do: user tests |
+| Q3 | - | - | To do: repeat test |
+| Q4 | `docs/user_test_plan.md`, `src/ghgtool/sus.py` | `tests/test_sus.py` (SUS score and right answers of the tasks) | Partly: plan and scoring ready, test not done yet |
 | Q5 | `LICENSE`, `data/` | - | Done |
 | Q6 | `app.py` (intro text, slider caption, AI cases caption) | `test_app_shows_three_ai_cases_and_says_assumption` | Done |
 
